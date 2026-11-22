@@ -1,3 +1,9 @@
 .loader {
-    /*свг и/или анимация*/
+   width: 108px;
+   height: 108px;
+   background-image: url("./Loading.svg");
+   background-repeat: no-repeat;
+   background-position: center;
+   background-size: contain;
+   margin-top: 24px;
 }

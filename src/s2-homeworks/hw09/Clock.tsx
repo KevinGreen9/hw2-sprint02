@@ -32,7 +32,7 @@ function Clock() {
     }
 
     const stringTime = date.toTimeString().split(' ')[0] || <br/>
-    const stringDate = date.toLocaleDateString() || <br/>
+    const stringDate = date.toLocaleDateString('ru-Ru') || <br/>
     const stringDay = date.toLocaleDateString('en-US', { weekday: 'long' }) || <br/> // пишут студенты
     const stringMonth = date.toLocaleDateString('en-US', { month: 'long' }) || <br/> // пишут студенты
 

@@ -20,3 +20,22 @@
     margin: 36px 0 10px 0 ;
     padding-left: 70px;
 }
+.btn10{
+    border-radius: 3px;
+    padding-block: 5px;
+    padding-inline: 24px;
+    max-width: 141px;
+    min-height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row;
+    gap: 10px;
+    background: #06c;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 1.4;
+    color: #fff;
+    white-space: nowrap;
+    margin-top: 42px;
+}
