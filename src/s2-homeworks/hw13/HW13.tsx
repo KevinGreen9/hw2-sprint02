@@ -14,11 +14,20 @@ import errorUnknown from './images/error.svg'
 * 3 - сделать стили в соответствии с дизайном
 * */
 
+type BtnDisaibled = 'true' | 'false' | 'undefined' | 'null'
+
+const getBtnKey = (x?: boolean | null): BtnDisaibled => {
+    if (x === null) return 'null'
+    if (x === undefined) return 'undefined'
+    return x ? 'true' : 'false'
+}
+
 const HW13 = () => {
     const [code, setCode] = useState('')
     const [text, setText] = useState('')
     const [info, setInfo] = useState('')
     const [image, setImage] = useState('')
+    const [loadingBtn, setLoadingBtn] = useState<BtnDisaibled | null>(null)
 
     const send = (x?: boolean | null) => () => {
         const url =
@@ -29,21 +38,41 @@ const HW13 = () => {
         setCode('')
         setImage('')
         setText('')
-        setInfo('...loading')
+        setInfo('')
+        setLoadingBtn(getBtnKey(x))
 
         axios
             .post(url, {success: x})
             .then((res) => {
                 setCode('Код 200!')
                 setImage(success200)
-                // дописать
-
-            })
+                setText(res.data.errorText)
+                setInfo(res.data.info)
+           })
             .catch((e) => {
-                // дописать
-
+                if(e.response?.status === 500) {
+                    setCode('Ошибка 500!')
+                    setImage(error500)
+                    setText(e.response?.data?.errorText)
+                    setInfo(e.response?.data?.info)
+                } else if(e.response?.status === 400) {
+                    setCode('Ошибка 400!')
+                    setImage(error400)
+                    setText(e.response?.data?.errorText)
+                    setInfo(e.response?.data?.info)
+                } else if (axios.isAxiosError(e)){
+                    setCode('Error!')
+                    setImage(errorUnknown)
+                    setText('Network Error')
+                    setInfo('AxiosError')
+                }
+            })
+            .finally(() => {
+                setLoadingBtn(null)
             })
     }
+
+
 
     return (
         <div id={'hw13'}>
@@ -55,6 +84,7 @@ const HW13 = () => {
                         id={'hw13-send-true'}
                         onClick={send(true)}
                         xType={'secondary'}
+                        disabled={loadingBtn === 'true'}
                         // дописать
 
                     >
@@ -64,6 +94,7 @@ const HW13 = () => {
                         id={'hw13-send-false'}
                         onClick={send(false)}
                         xType={'secondary'}
+                        disabled={loadingBtn === 'false'}
                         // дописать
 
                     >
@@ -73,6 +104,7 @@ const HW13 = () => {
                         id={'hw13-send-undefined'}
                         onClick={send(undefined)}
                         xType={'secondary'}
+                        disabled={loadingBtn === 'undefined'}
                         // дописать
 
                     >
@@ -82,6 +114,7 @@ const HW13 = () => {
                         id={'hw13-send-null'}
                         onClick={send(null)} // имитация запроса на не корректный адрес
                         xType={'secondary'}
+                        disabled={loadingBtn === 'null'}
                         // дописать
 
                     >
